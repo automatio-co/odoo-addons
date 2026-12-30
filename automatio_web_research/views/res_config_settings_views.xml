@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.form.automatio</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app string="Automatio" name="automatio_web_research" logo="/automatio_web_research/static/description/icon.png">
+                    <block title="Web research">
+                        <setting id="automatio_key" string="API key" help="In Automatio open Integrations, then API keys. Tick Agent runs, limit the key to Web &amp; SEO and Browser, and set a spend budget. Everyone who works in this database uses this key.">
+                            <field name="automatio_api_key" password="True" placeholder="aut_..."/>
+                            <button name="action_automatio_check_key" type="object" string="Check the key" class="btn-link"/>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+</odoo>

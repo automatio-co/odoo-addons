@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="automatio_task_view_list" model="ir.ui.view">
+        <field name="name">automatio.task.list</field>
+        <field name="model">automatio.task</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0">
+                <field name="create_date" string="Asked on"/>
+                <field name="record_name"/>
+                <field name="question"/>
+                <field name="create_uid" string="Asked by" optional="show"/>
+                <field name="credits_used" optional="hide"/>
+                <field name="state" widget="badge" decoration-success="state == 'done'" decoration-danger="state == 'failed'" decoration-warning="state == 'waiting'" decoration-info="state in ('queued', 'running')"/>
+            </list>
+        </field>
+    </record>
+    <record id="automatio_task_view_form" model="ir.ui.view">
+        <field name="name">automatio.task.form</field>
+        <field name="model">automatio.task</field>
+        <field name="arch" type="xml">
+            <form create="0" edit="0">
+                <header>
+                    <button name="action_refresh" type="object" string="Look now" invisible="state not in ('queued', 'running')"/>
+                    <button name="action_open_record" type="object" string="Open the record"/>
+                    <field name="state" widget="statusbar" statusbar_visible="queued,running,done"/>
+                </header>
+                <sheet>
+                    <group>
+                        <field name="question"/>
+                        <field name="record_name"/>
+                        <field name="record_text" invisible="not record_text"/>
+                        <field name="answer" invisible="not answer"/>
+                        <field name="problem" invisible="not problem"/>
+                    </group>
+                    <group>
+                        <field name="create_uid" string="Asked by"/>
+                        <field name="create_date" string="Asked on"/>
+                        <field name="credits_used"/>
+                        <field name="job_id"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="automatio_task_action" model="ir.actions.act_window">
+        <field name="name">Web Research</field>
+        <field name="res_model">automatio.task</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Nothing was asked yet</p>
+            <p>Open a contact and press "Ask Automatio".</p>
+        </field>
+    </record>
+    <menuitem id="automatio_menu" name="Web Research" action="automatio_task_action" web_icon="automatio_web_research,static/description/icon.png" sequence="150"/>
+</odoo>

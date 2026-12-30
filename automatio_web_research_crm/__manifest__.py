@@ -1,0 +1,16 @@
+{
+    "name": "Web Research for Leads",
+    "version": "18.0.1.0.0",
+    "summary": "Ask an AI agent to look something up on the web about a lead. The answer is added as a note.",
+    "description": "Adds the button Ask Automatio to leads and opportunities. The answer comes as an internal note. It needs an account at Automatio, an outside service.",
+    "category": "Sales/CRM",
+    "license": "LGPL-3",
+    "author": "Automatio",
+    "website": "https://automatio.ai",
+    "support": "support@automatio.ai",
+    "depends": ["automatio_web_research", "crm"],
+    "data": ["views/crm_lead_views.xml"],
+    "images": ["static/description/banner.png", "static/description/lead_screenshot.png"],
+    "auto_install": True,
+    "installable": True,
+}

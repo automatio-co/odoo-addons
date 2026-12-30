@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="automatio_task_own_rule" model="ir.rule">
+        <field name="name">Research tasks: own tasks</field>
+        <field name="model_id" ref="model_automatio_task"/>
+        <field name="domain_force">[('create_uid', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+    <record id="automatio_task_all_rule" model="ir.rule">
+        <field name="name">Research tasks: administrators see all</field>
+        <field name="model_id" ref="model_automatio_task"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('base.group_system'))]"/>
+    </record>
+</odoo>

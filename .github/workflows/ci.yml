@@ -1,0 +1,48 @@
+name: CI
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  odoo:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: odoo
+          POSTGRES_PASSWORD: odoo
+          POSTGRES_DB: postgres
+        ports: ["5432:5432"]
+        options: --health-cmd pg_isready --health-interval 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Find the Odoo version of this branch
+        run: echo "ODOO=$(python3 -c "import ast;print(ast.literal_eval(open('automatio_web_research/__manifest__.py').read())['version'][:4])")" >> "$GITHUB_ENV"
+      - name: Install both modules in Odoo and run their tests
+        run: |
+          docker run --rm --network host -v "$PWD:/mnt/extra-addons:ro" \
+            -e HOST=localhost -e USER=odoo -e PASSWORD=odoo "odoo:$ODOO" \
+            odoo -d test -i automatio_web_research_crm --test-tags /automatio_web_research,/automatio_web_research_crm \
+            --stop-after-init --without-demo=all --log-level=info 2>&1 | tee odoo.log
+          grep -E "tests in|failed|error\(s\)" odoo.log || true
+          ! grep -E " (ERROR|CRITICAL) " odoo.log
+          grep -qE "0 failed, 0 error" odoo.log
+      # The key is made up, so this costs nothing. It shows that the scheduled job
+      # inside Odoo reaches the real API and hands on its words.
+      - name: Run the scheduled job against the real API with a made-up key
+        run: |
+          cat > ask.py <<'PY'
+          env["ir.config_parameter"].set_param("automatio_web_research.api_key", "aut_FAKE")
+          partner = env["res.partner"].create({"name": "Example", "website": "https://example.com"})
+          ask = env["automatio.ask"].with_context(**partner.action_automatio_ask()["context"]).create({"question": "What is this?"})
+          ask.action_ask()
+          env.cr.commit()
+          env.ref("automatio_web_research.ir_cron_follow_tasks").method_direct_trigger()
+          task = env["automatio.task"].search([], limit=1)
+          print("RESULT", task.state, task.problem)
+          PY
+          docker run --rm -i --network host -v "$PWD:/mnt/extra-addons:ro" \
+            -e HOST=localhost -e USER=odoo -e PASSWORD=odoo "odoo:$ODOO" odoo shell -d test --no-http < ask.py 2>&1 | tee shell.log
+          grep -iE "RESULT failed .*api key" shell.log
