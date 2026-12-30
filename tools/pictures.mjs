@@ -5,7 +5,7 @@ import { chromium } from 'playwright';
 const [partner, lead] = process.argv.slice(2);
 const url = 'http://localhost:8069';
 const browser = await chromium.launch();
-const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+const page = await browser.newPage({ viewport: { width: 1700, height: 850 } });
 mkdirSync('pictures', { recursive: true });
 const shot = async (name) => {
   await page.waitForTimeout(2500);

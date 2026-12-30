@@ -1,0 +1,28 @@
+<section class="container py-5">
+  <div class="text-center">
+    <h1>Web Research for Leads</h1>
+    <p class="lead">Ask a question about a lead in plain words. An AI agent looks it up on the web, and the answer comes back as an internal note.</p>
+  </div>
+  <h2 class="mt-5">The answer, on the lead</h2>
+  <p>The note names the question, the answer and the pages it comes from. It is internal, so your customer does not see it.</p>
+  <img src="lead_screenshot.png" class="img img-fluid border rounded" alt="An opportunity in Odoo with the answer as an internal note"/>
+  <h2 class="mt-5">Set up</h2>
+  <ol>
+    <li>Make an account at automatio.ai. It is free to start with 1,000 credits, and no card is needed.</li>
+    <li>In Automatio open Integrations, then API keys, and make a key. Tick "Agent runs", limit the key to "Web &amp; SEO" and "Browser", and set a spend budget.</li>
+    <li>In Odoo open Settings, General Settings, Automatio. Paste the key and press "Check the key".</li>
+    <li>Open a lead or an opportunity and press "Ask Automatio".</li>
+  </ol>
+  <h2 class="mt-5">What is sent, and where</h2>
+  <p>This module sends data to an outside service.</p>
+  <ul>
+    <li>Your question goes to Automatio (automatio.ai), which runs the AI agent.</li>
+    <li>The name, job title, company, website and place of the record go with it only when you tick the box. You see the exact text first.</li>
+    <li>Email addresses, phone numbers and notes are never sent.</li>
+    <li>Each question uses credits of your Automatio account. The question in the picture used 46 credits. When the free credits are used up, a paid plan starts at $18 a month.</li>
+  </ul>
+  <p class="mt-5">It needs the module "Web Research for Contacts", which holds the key and the list of questions.</p>
+  <p class="mt-5"><b>Good to know:</b> the answer is written by an AI agent. It names the pages it read, so you can check it. The key is shared by everyone who works in the database, and only an administrator can change it.</p>
+  <h2 class="mt-5">Help</h2>
+  <p>Write to <a href="mailto:support@automatio.ai">support@automatio.ai</a>.</p>
+</section>

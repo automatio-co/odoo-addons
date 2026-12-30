@@ -1,0 +1,35 @@
+<section class="container py-5">
+  <div class="text-center">
+    <h1>Web Research for Contacts</h1>
+    <p class="lead">Ask a question about a contact in plain words. An AI agent looks it up on the web, and the answer comes back as an internal note.</p>
+  </div>
+  <h2 class="mt-5">The answer, on the contact</h2>
+  <p>The note names the question, the answer and the pages it comes from. It is internal, so your contact does not see it.</p>
+  <img src="contact_screenshot.png" class="img img-fluid border rounded" alt="A contact in Odoo with the answer as an internal note"/>
+  <h2 class="mt-5">Ask in one sentence</h2>
+  <p>Press "Ask Automatio" on a contact and type what you want to know. Tick the box to send the shown facts with it.</p>
+  <img src="ask_screenshot.png" class="img img-fluid border rounded" alt="The window in which you type the question"/>
+  <h2 class="mt-5">Every question in one list</h2>
+  <p>The menu "Web Research" shows what was asked, about whom, and how far it is. A person sees their own questions.</p>
+  <img src="list_screenshot.png" class="img img-fluid border rounded" alt="The list of questions"/>
+  <h2 class="mt-5">Set up</h2>
+  <ol>
+    <li>Make an account at automatio.ai. It is free to start with 1,000 credits, and no card is needed.</li>
+    <li>In Automatio open Integrations, then API keys, and make a key. Tick "Agent runs", limit the key to "Web &amp; SEO" and "Browser", and set a spend budget.</li>
+    <li>In Odoo open Settings, General Settings, Automatio. Paste the key and press "Check the key".</li>
+    <li>Open a contact and press "Ask Automatio".</li>
+  </ol>
+  <h2 class="mt-5">What is sent, and where</h2>
+  <p>This module sends data to an outside service.</p>
+  <ul>
+    <li>Your question goes to Automatio (automatio.ai), which runs the AI agent.</li>
+    <li>The name, job title, company, website and place of the record go with it only when you tick the box. You see the exact text first.</li>
+    <li>Email addresses, phone numbers and notes are never sent.</li>
+    <li>Each question uses credits of your Automatio account. The question in the picture used 46 credits. When the free credits are used up, a paid plan starts at $18 a month.</li>
+  </ul>
+  <h2 class="mt-5">Also for leads</h2>
+  <p>With CRM installed, the module "Web Research for Leads" adds the same button to leads and opportunities.</p>
+  <p class="mt-5"><b>Good to know:</b> the answer is written by an AI agent. It names the pages it read, so you can check it. The key is shared by everyone who works in the database, and only an administrator can change it.</p>
+  <h2 class="mt-5">Help</h2>
+  <p>Write to <a href="mailto:support@automatio.ai">support@automatio.ai</a>.</p>
+</section>

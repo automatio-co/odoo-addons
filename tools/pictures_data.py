@@ -9,7 +9,7 @@ CREDITS = 46
 env["ir.config_parameter"].set_param("automatio_web_research.api_key", "aut_FAKE")
 vals = {"name": "Python Software Foundation", "website": "https://www.python.org/psf/", "is_company": True, "city": "Beaverton"}
 partner = env["res.partner"].create(vals)
-lead = env["crm.lead"].create({"name": "Training for 20 developers", "partner_id": partner.id, "website": vals["website"], "type": "opportunity"})
+lead = env["crm.lead"].create({"name": "Training for 20 developers", "partner_id": partner.id, "website": vals["website"], "type": "opportunity", "expected_revenue": 12000, "user_id": env.ref("base.user_admin").id})
 admin = env.ref("base.user_admin")
 admin.password = "admin"
 client = "odoo.addons.automatio_web_research.models.automatio_client."
