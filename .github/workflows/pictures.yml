@@ -1,0 +1,39 @@
+# Takes the store pictures out of a real Odoo. Started by hand: gh workflow run pictures.yml --ref 18.0
+name: Pictures
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  pictures:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: odoo
+          POSTGRES_PASSWORD: odoo
+          POSTGRES_DB: postgres
+        ports: ["5432:5432"]
+        options: --health-cmd pg_isready --health-interval 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Find the Odoo version of this branch
+        run: echo "ODOO=$(python3 -c "import ast;print(ast.literal_eval(open('automatio_web_research/__manifest__.py').read())['version'][:4])")" >> "$GITHUB_ENV"
+      - name: Fill a database
+        run: |
+          run() { docker run --rm -i --network host -v "$PWD:/mnt/extra-addons:ro" -e HOST=localhost -e USER=odoo -e PASSWORD=odoo "odoo:$ODOO" "$@"; }
+          run odoo -d test -i automatio_web_research_crm --stop-after-init --without-demo=all < /dev/null
+          run odoo shell -d test --no-http < tools/pictures_data.py | tee data.log
+          grep IDS data.log
+      - name: Take the pictures
+        run: |
+          docker run -d --name odoo --network host -v "$PWD:/mnt/extra-addons:ro" -e HOST=localhost -e USER=odoo -e PASSWORD=odoo "odoo:$ODOO" odoo -d test
+          timeout 120 sh -c 'until curl -fs http://localhost:8069/web/login > /dev/null; do sleep 2; done'
+          mkdir shots && cp tools/pictures.mjs shots && cd shots
+          npm init -y > /dev/null && npm install playwright@1 && npx playwright install --with-deps chromium
+          node pictures.mjs $(grep IDS ../data.log | cut -d' ' -f2-)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pictures-${{ github.ref_name }}
+          path: shots/pictures
