@@ -112,8 +112,7 @@ class AutomatioTask(models.Model):
 
     def _keep(self):
         """Saves each task on its own: a later one that breaks must not undo a paid start."""
-        if not self.env.registry.in_test_mode():
-            self.env.cr.commit()
+        self.env.cr.commit()
 
     def _follow(self):
         self.ensure_one()

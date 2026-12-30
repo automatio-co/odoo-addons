@@ -49,6 +49,9 @@ class TestWebResearch(TransactionCase):
         patcher = patch("odoo.addons.automatio_web_research.models.automatio_client.requests.request", request)
         patcher.start()
         self.addCleanup(patcher.stop)
+        # A test runs in one transaction that is undone at the end, so it may not commit.
+        self.kept = []
+        self.patch(type(self.env["automatio.task"]), "_keep", lambda task: self.kept.append(task.id))
 
     def ask(self, question="What do they sell?", include=False, user=None, record=None):
         action = (record or self.company).with_user(user or self.user).action_automatio_ask()
@@ -68,6 +71,7 @@ class TestWebResearch(TransactionCase):
         self.answers = [(202, {"jobId": "job-1"})]
         self.follow()
         self.assertEqual((task.state, task.job_id), ("running", "job-1"))
+        self.assertEqual(self.kept, [task.id], "a paid start is saved at once")
         self.answers = [(200, {"status": "running"})]
         self.follow()
         self.assertEqual(task.state, "running")
