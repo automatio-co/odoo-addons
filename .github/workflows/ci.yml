@@ -40,6 +40,8 @@ jobs:
           ask.action_ask()
           env.cr.commit()
           env.ref("automatio_web_research.ir_cron_follow_tasks").method_direct_trigger()
+          env.cr.commit()  # Odoo 19 runs the job in a transaction of its own: look at the database as it is now.
+          env.invalidate_all()
           task = env["automatio.task"].search([], limit=1)
           print("RESULT", task.state, task.problem)
           PY
