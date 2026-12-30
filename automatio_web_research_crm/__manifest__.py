@@ -1,6 +1,6 @@
 {
     "name": "Web Research for Leads",
-    "version": "18.0.1.0.0",
+    "version": "19.0.1.0.0",
     "summary": "Ask an AI agent to look something up on the web about a lead. The answer is added as a note.",
     "description": "Adds the button Ask Automatio to leads and opportunities. The answer comes as an internal note. It needs an account at Automatio, an outside service.",
     "category": "Sales/CRM",

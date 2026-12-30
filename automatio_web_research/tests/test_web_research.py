@@ -175,7 +175,7 @@ class TestWebResearch(TransactionCase):
 
     def test_a_note_is_not_written_when_the_person_lost_the_right(self):
         task = self.ask()
-        self.user.groups_id = [(3, self.env.ref("base.group_partner_manager").id)]
+        self.user.group_ids = [(3, self.env.ref("base.group_partner_manager").id)]
         before = len(self.company.message_ids)
         self.answers = [(202, {"jobId": "job-1"}), (200, {"status": "completed", "result": "Shoes."})]
         self.follow()

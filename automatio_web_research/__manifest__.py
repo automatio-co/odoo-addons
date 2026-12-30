@@ -1,6 +1,6 @@
 {
     "name": "Web Research for Contacts",
-    "version": "18.0.1.0.0",
+    "version": "19.0.1.0.0",
     "summary": "Ask an AI agent to look something up on the web about a contact. The answer is added as a note.",
     "description": "Ask a question about a contact in plain words. The Automatio agent looks it up on the web and the answer is added to the contact as an internal note. It needs an account at Automatio, an outside service.",
     "category": "Sales/CRM",
