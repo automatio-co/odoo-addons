@@ -3,7 +3,8 @@
 import re
 from urllib.parse import urlsplit
 
-UNKNOWN = "UNKNOWN PRODUCT"
+# A number, because words would be translated with the rest of the answer.
+UNKNOWN = "000"
 MAX_DRAFT = 4000
 LENGTHS = {
     "short": "Write one paragraph of at most 300 characters: what the product is, what it is for, and the one or two properties that set it apart from its variants.",
@@ -87,10 +88,11 @@ def read_answer(answer):
     text = _plain(clean[: end.start()] if end else clean)[:MAX_DRAFT].strip()
     if not text:
         return None
-    left_open = re.search(r"(?im)^\W*not confirmed\W*:\W*(.+)$", rest)
+    # The last line without an address. Its first words may be in the language of the description.
+    left_open = re.match(r"(?!.*https?:)[^:\n]{3,40}:\W*(.+)$", (rest.strip().splitlines() or [""])[-1])
     return {
         "text": text,
         "sources": _sources(rest),
         "open": _plain(left_open.group(1))[:500] if left_open else "",
-        "is_unknown": UNKNOWN in text.upper(),
+        "is_unknown": re.fullmatch(r"\W*%s\W*" % UNKNOWN, text) is not None,
     }

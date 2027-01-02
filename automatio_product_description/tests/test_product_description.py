@@ -112,7 +112,7 @@ class TestProductDescription(TransactionCase):
 
     def test_an_unknown_product_says_what_to_add(self):
         notes = len(self.product.message_ids)
-        for result, words in (("===\nUNKNOWN PRODUCT\n---", "part number"), ("Sorry.", "no description")):
+        for result, words in (("===\n\n000\n\n---", "part number"), ("Sorry.", "no description")):
             task = self.ask(result)
             self.assertEqual(task.state, "failed")
             self.assertIn(words, self.mine.automatio_task_problem)
