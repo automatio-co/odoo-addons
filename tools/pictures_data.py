@@ -22,5 +22,19 @@ for record in (partner, lead):
     with patch(client + "read_task", return_value={"status": "completed", "result": ANSWER, "creditsSpent": CREDITS}):
         task._follow()
     assert task.state == "done", task.problem
+
+# The answer is the one the real service gave for this product on 2027-01-02.
+DESCRIPTION = "===\n\nThe Fluke 117 is a compact true-rms digital multimeter for electricians, used to troubleshoot electrical systems in commercial buildings, hospitals and schools.\nSafety rating: CAT III 600 V per IEC 61010-1\nMeasurement type: true-rms for accurate measurements on non-linear loads\nNon-contact voltage detection: VoltAlert built in\nVoltage range: 600.0 V AC and DC\nCurrent range: 10 A AC and DC (20 A overload for 30 seconds max)\nOther measurements: resistance to 40 MΩ, continuity, capacitance to 9999 µF, frequency to 50 kHz\nDisplay: 6,000 counts with white LED backlight\nBattery life: 400 hours typical, 9 V alkaline\n\n---\n\n- [Fluke – Fluke 117 Electrician's Multimeter product page](https://www.fluke.com/en-us/product/electrical-testing/digital-multimeters/fluke-117) — maker's page; confirms the product is Fluke's compact true-rms meter with CAT III 600 V rating, non-contact voltage detection and 600 V maximum voltage to earth ground (IEC 61010).\n- [Fluke 117 datasheet (PDF, media.fluke.com)](https://media.fluke.com/2dfc6457-2f44-4764-9c44-b10600670b0b_original%20file.pdf) — maker's datasheet; confirms VoltAlert non-contact detection, AutoVolt and LoZ functions, true-rms on non-linear loads, 10 A current (20 A overload 30 s), CAT III 600 V, 6,000-count display, white LED backlight, 9 V battery with 400-hour life, and resistance/continuity/capacitance/frequency functions.\n- [Fluke-Direct (Fluke's official US store) – Fluke 117 product page](https://www.fluke-direct.com/product/fluke-117-digital-multimeter-with-non-contact-voltage) — confirms the full spec table: 600.0 V AC/DC ranges, 40 MΩ resistance, 9999 µF capacitance, 50 kHz frequency, 6,000-count display, and applications in commercial buildings, hospitals and schools.\n\nNot confirmed: three-year warranty (stated only on the Fluke-Direct store page, so omitted)."
+brand = env["product.attribute"].create({"name": "Brand", "create_variant": "no_variant", "value_ids": [(0, 0, {"name": "Fluke"})]})
+attributes = [(0, 0, {"attribute_id": brand.id, "value_ids": [(6, 0, brand.value_ids.ids)]})]
+product = env["product.template"].create({"name": "Fluke 117 Electrician's Multimeter", "default_code": "FLUKE-117", "list_price": 249, "attribute_line_ids": attributes})
+context = product.with_user(admin).action_automatio_write()["context"]
+env["automatio.product.write"].with_user(admin).with_context(**context).create({"text_length": "full"}).action_write()
+task = env["automatio.task"].search([], limit=1)
+with patch(client + "start_task", return_value="job-2"):
+    task._follow()
+with patch(client + "read_task", return_value={"status": "completed", "result": DESCRIPTION, "creditsSpent": 70}):
+    task._follow()
+assert task.state == "done", task.problem
 env.cr.commit()
-print("IDS", partner.id, lead.id)
+print("IDS", partner.id, lead.id, product.id)

@@ -20,15 +20,24 @@ jobs:
       - uses: actions/checkout@v4
       - name: Find the Odoo version of this branch
         run: echo "ODOO=$(python3 -c "import ast;print(ast.literal_eval(open('automatio_web_research/__manifest__.py').read())['version'][:4])")" >> "$GITHUB_ENV"
-      - name: Install both modules in Odoo and run their tests
+      - name: Install the modules in Odoo and run their tests
         run: |
           docker run --rm --network host -v "$PWD:/mnt/extra-addons:ro" \
             -e HOST=localhost -e USER=odoo -e PASSWORD=odoo "odoo:$ODOO" \
-            odoo -d test -i automatio_web_research_crm --test-tags /automatio_web_research,/automatio_web_research_crm \
+            odoo -d test -i automatio_web_research_crm,automatio_product_description --test-tags /automatio_web_research,/automatio_web_research_crm,/automatio_product_description \
             --stop-after-init --without-demo=all --log-level=info 2>&1 | tee odoo.log
           grep -E "tests in|failed|error\(s\)" odoo.log || true
           ! grep -E " (ERROR|CRITICAL) " odoo.log
           grep -qE "0 failed, 0 error" odoo.log
+      # Odoo's shop brings a second description, and its access rights differ.
+      - name: The product module once more together with Odoo's shop
+        run: |
+          docker run --rm --network host -v "$PWD:/mnt/extra-addons:ro" \
+            -e HOST=localhost -e USER=odoo -e PASSWORD=odoo "odoo:$ODOO" \
+            odoo -d shop -i website_sale,automatio_product_description --test-tags /automatio_product_description \
+            --stop-after-init --without-demo=all --log-level=info 2>&1 | tee shop.log
+          ! grep -E " (ERROR|CRITICAL) " shop.log
+          grep -qE "0 failed, 0 error" shop.log
       # The key is made up, so this costs nothing. It shows that the scheduled job
       # inside Odoo reaches the real API and hands on its words.
       - name: Run the scheduled job against the real API with a made-up key

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="automatio_product_draft_view_form" model="ir.ui.view">
+        <field name="name">automatio.product.draft.form</field>
+        <field name="model">automatio.product.draft</field>
+        <field name="arch" type="xml">
+            <form string="Draft of the Description">
+                <sheet>
+                    <field name="product_id" invisible="1"/>
+                    <field name="task_id" invisible="1"/>
+                    <group>
+                        <field name="text"/>
+                        <field name="target"/>
+                        <field name="old_text" invisible="not old_text"/>
+                        <field name="sources" readonly="1"/>
+                        <field name="not_confirmed" invisible="not not_confirmed"/>
+                    </group>
+                    <p class="text-muted">Written by an AI agent. Check it before you use it. A text that is there now is replaced and kept in a note.</p>
+                </sheet>
+                <footer>
+                    <button name="action_use" type="object" string="Use as Description" class="btn-primary" data-hotkey="q"/>
+                    <button name="action_put_away" type="object" string="Discard the Draft" class="btn-secondary"/>
+                    <button string="Close" special="cancel" class="btn-secondary" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

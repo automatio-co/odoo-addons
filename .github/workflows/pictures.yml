@@ -22,7 +22,7 @@ jobs:
       - name: Fill a database
         run: |
           run() { docker run --rm -i --network host -v "$PWD:/mnt/extra-addons:ro" -e HOST=localhost -e USER=odoo -e PASSWORD=odoo "odoo:$ODOO" "$@"; }
-          run odoo -d test -i automatio_web_research_crm --stop-after-init --without-demo=all < /dev/null
+          run odoo -d test -i sale_management,automatio_web_research_crm,automatio_product_description --stop-after-init --without-demo=all < /dev/null
           run odoo shell -d test --no-http < tools/pictures_data.py | tee data.log
           grep IDS data.log
       - name: Take the pictures

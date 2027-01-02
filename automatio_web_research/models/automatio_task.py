@@ -170,12 +170,14 @@ class AutomatioTask(models.Model):
             record.check_access("write")
         except Exception:
             return
-        note = Markup("<p>%s</p><p>%s</p><p><i>%s</i></p>") % (
+        record.message_post(body=self._note_body(), message_type="comment", subtype_xmlid="mail.mt_note")
+
+    def _note_body(self):
+        return Markup("<p>%s</p><p>%s</p><p><i>%s</i></p>") % (
             _("Automatio (AI) was asked: %s", self.question),
             Markup("<br/>").join(self.answer.splitlines()),
             _("Written by an AI agent. Check it before you use it."),
         )
-        record.message_post(body=note, message_type="comment", subtype_xmlid="mail.mt_note")
 
     def action_refresh(self):
         """Looks now instead of waiting for the scheduled job. It never starts a task."""
