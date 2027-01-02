@@ -1,6 +1,6 @@
 {
     "name": "Product Description Writer",
-    "version": "19.0.1.0.0",
+    "version": "19.0.1.0.1",
     "summary": "Writes the missing description of a product from its maker's page, with the sources, as a draft you approve.",
     "description": "Adds the button Write Description to products. An AI agent looks the product up on the page of its maker and on other public pages and writes a draft. You read it, change it and put it into the product. It needs an account at Automatio, an outside service.",
     "category": "Sales/Sales",

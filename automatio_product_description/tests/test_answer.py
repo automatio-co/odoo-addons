@@ -30,7 +30,12 @@ class TestAnswer(BaseCase):
         self.assertIsNone(read_answer("I could not do it."))
         self.assertIsNone(read_answer("===\n---\nhttps://a.example"))
         self.assertIsNone(read_answer(None))
-        self.assertTrue(read_answer("===\nUnknown product\n---")["is_unknown"])
+        self.assertTrue(read_answer("===\n\n000\n\n---")["is_unknown"])
+
+    def test_an_answer_in_another_language(self):
+        found = read_answer("===\nKabel, 2000 W\n---\n- [Werk](https://maker.example/a): nennt die Leistung.\n\nNicht bestätigt: das Gewicht.")
+        self.assertEqual((found["open"], found["is_unknown"]), ("das Gewicht.", False))
+        self.assertEqual(read_answer("===\nKabel\n---\n- [Werk](https://maker.example/a): nennt es.")["open"], "")
 
     def test_what_is_typed_into_a_product_stays_information(self):
         goal = build_goal("Name: Ruler", "https://maker.example", "short", "German / Deutsch", "product-1")
