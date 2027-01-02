@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="automatio_product_write_view_form" model="ir.ui.view">
+        <field name="name">automatio.product.write.form</field>
+        <field name="model">automatio.product.write</field>
+        <field name="arch" type="xml">
+            <form string="Write Description">
+                <sheet>
+                    <field name="product_id" invisible="1"/>
+                    <group>
+                        <field name="product_text"/>
+                        <field name="maker_page" placeholder="https:// (optional, helps to find the right product)"/>
+                        <field name="text_length" widget="radio"/>
+                        <field name="text_lang"/>
+                    </group>
+                    <p class="text-muted">
+                        The text above and the maker's page go to Automatio, an outside service. Prices, costs, stock, suppliers and notes are not sent.
+                        An AI agent reads public pages about the product. The draft is here after some minutes, and nothing changes in the product before you put it in.
+                    </p>
+                </sheet>
+                <footer>
+                    <button name="action_write" type="object" string="Write Description" class="btn-primary" data-hotkey="q"/>
+                    <button string="Cancel" special="cancel" class="btn-secondary" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

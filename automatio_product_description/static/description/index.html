@@ -1,0 +1,34 @@
+<section class="container py-5">
+  <div class="text-center">
+    <h1>Product Description Writer</h1>
+    <p class="lead">A product without a description looks unfinished on a quote. This module has the description written from the page of the product's maker, and shows you the draft with its sources.</p>
+  </div>
+  <h2 class="mt-5">Read the draft, then put it in</h2>
+  <p>You see the text, the pages it comes from and what no page confirms. Change what you like and press "Use as Description". Before that, nothing changes in the product.</p>
+  <img src="draft_screenshot.png" class="img img-fluid border rounded" alt="The draft of a description with its sources in Odoo"/>
+  <h2 class="mt-5">Start it from the product</h2>
+  <p>Press "Write Description" on a product. You choose the length and the language, and you see what is sent. If you know the page of the maker, add it. The draft is there after some minutes, and you can work on in the meantime.</p>
+  <img src="write_screenshot.png" class="img img-fluid border rounded" alt="The window that starts the description of a product"/>
+  <h2 class="mt-5">Where the text goes</h2>
+  <p>Into the quotation description, which is printed on quotes, orders and invoices. With Odoo's online shop you can choose the description of the shop page instead. A text that was there before is kept in a note on the product.</p>
+  <img src="product_screenshot.png" class="img img-fluid border rounded" alt="The product with the new quotation description and the note with the sources"/>
+  <p class="mt-3">When public pages do not show clearly which product it is, the module says so and writes nothing.</p>
+  <h2 class="mt-5">Set up</h2>
+  <ol>
+    <li>Make an account at automatio.ai. It is free to start with 1,000 credits, and no card is needed.</li>
+    <li>In Automatio open Integrations, then API keys, and make a key. Tick "Agent runs", limit the key to "Web &amp; SEO" and "Browser", and set a spend budget.</li>
+    <li>In Odoo open Settings, General Settings, Automatio. Paste the key and press "Check the key".</li>
+    <li>Open a product and press "Write Description".</li>
+  </ol>
+  <h2 class="mt-5">What is sent, and where</h2>
+  <p>This module sends data to an outside service.</p>
+  <ul>
+    <li>The name, internal reference, barcode and attributes of the product (for example its brand) go to Automatio (automatio.ai), which runs the AI agent, with the length, the language and the page of the maker if you add one. You see this text first.</li>
+    <li>Prices, costs, stock, suppliers, customers and notes are not sent.</li>
+    <li>Each description uses credits of your Automatio account. The one in the pictures used 70 credits. When the free credits are used up, a paid plan starts at $18 a month.</li>
+  </ul>
+  <p class="mt-5">It needs the module "Web Research for Contacts", which holds the key and the list of tasks.</p>
+  <p class="mt-5"><b>Good to know:</b> the draft is written by an AI agent. It names the pages it read, so you can check it. The key is shared by everyone who works in the database, and only an administrator can change it.</p>
+  <h2 class="mt-5">Help</h2>
+  <p>Write to <a href="mailto:support@automatio.ai">support@automatio.ai</a>.</p>
+</section>

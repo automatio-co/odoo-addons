@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_automatio_product_write_user,automatio.product.write user,model_automatio_product_write,base.group_user,1,1,1,1
+access_automatio_product_draft_user,automatio.product.draft user,model_automatio_product_draft,base.group_user,1,1,1,1
